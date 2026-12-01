@@ -5,7 +5,10 @@
   --text: #1D1D1F;
   --text-2: #6E6E73;
   --line: #D2D2D7;
-  --band: #F5F5F7;
+  --band: #F5F5F7;                     /* page background (Apple light gray) */
+  --bar-bg: #FFFFFF;                   /* top bar, dropdown and phone menu */
+  --bar-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);   /* soft shadow under the top bar (instead of a line) */
+  --menu-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.06); /* same softness under open menus, only downwards */
   --red: #D6002B;
   --link-line: #B8B8BE;
   /* Body text size, the same rule on every page: 18px on screens 820px+ tall, scaling down
@@ -17,10 +20,11 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { background: var(--band); }
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
-  background: #fff;
+  background: var(--band);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   display: flex;
@@ -40,7 +44,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- Top bar ---------- */
-.bar { position: sticky; top: 0; z-index: 10; background: var(--band); height: var(--bar-h); flex: none; }
+.bar { position: sticky; top: 0; z-index: 10; background: var(--bar-bg); box-shadow: var(--bar-shadow); height: var(--bar-h); flex: none; }
 .bar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .site-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 nav { height: 100%; }
@@ -51,12 +55,12 @@ nav { height: 100%; }
 .menu > li.open > a,
 .menu > li > a.current { background-size: 100% 2px; }
 
-/* Dropdown panel: hangs under the bar, full width, same gray */
+/* Dropdown panel: hangs under the bar, full width, white like the bar */
 .panel {
   position: absolute;
   left: 0; right: 0; top: var(--bar-h);
-  background: var(--band);
-  border-bottom: 1px solid var(--line);
+  background: var(--bar-bg);
+  box-shadow: var(--menu-shadow);   /* bar and dropdown read as one white layer */
   opacity: 0;
   visibility: hidden;
   transition: opacity 150ms ease, visibility 0s linear 150ms;
@@ -130,7 +134,7 @@ h1 {
 .home .prose li { margin-bottom: 0.15em; }
 /* iOS-like portrait: rounded rectangle, top edge level with the name */
 .portrait { margin: 0; flex: none; align-self: flex-start; width: clamp(180px, 17vw, 260px); aspect-ratio: 4 / 5; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; background: var(--band); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; background: var(--line); }
 
 /* ---------- TOPIC PAGES (one page per research area) ---------- */
 .topic main { padding-top: clamp(24px, 6vh, 72px); padding-bottom: 72px; }
@@ -142,9 +146,22 @@ h1 {
   align-items: start;
 }
 .topic-img { margin: 0; justify-self: center; width: clamp(240px, 24vw, 360px); aspect-ratio: 1 / 1; }
-.topic-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; background: var(--band); }
+/* The illustrations have white backgrounds: "multiply" lets the page gray show through the white,
+   so the drawing sits directly on the page instead of in a white box */
+.topic-img img { width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: multiply; }
+/* For an illustration on light gray instead of white (Metacognition: 231/255): brighten it so its
+   background becomes white first, then "multiply" makes it disappear into the page */
+.topic-img.lift img { filter: brightness(1.11); }
 /* "Selected publications": bold and a little larger than body text, so the section stands out */
 .pubs { margin-top: clamp(40px, 7vh, 72px); }
+/* TRIAL (2026-12-01): "Selected publications" as a raised section in the SAME gray as the page;
+   only light and shadow make it pop up. One style per page for comparison:
+   A = soft elevation (HTI), C2 = neumorphism pressed in (Cognitive Enhancement), C1 = neumorphism raised (Metacognition); B = layered depth (kept, unused) */
+.pubs.raised { background: var(--band); border-radius: 22px; padding: clamp(22px, 3vw, 36px); margin-bottom: clamp(32px, 6vh, 56px); }
+.pubs.depth-a  { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07); }
+.pubs.depth-b  { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(0, 0, 0, 0.08); }
+.pubs.depth-c1 { box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.10), -8px -8px 20px rgba(255, 255, 255, 1); }
+.pubs.depth-c2 { box-shadow: inset 6px 6px 14px rgba(0, 0, 0, 0.08), inset -6px -6px 14px rgba(255, 255, 255, 1); }   /* pressed into the page */
 .pubs h2 {
   font-size: calc(var(--fs) * 1.35);
   font-weight: 700;
@@ -152,9 +169,13 @@ h1 {
   line-height: 1.2;
   margin: 0 0 calc(var(--fs) * 0.9);
 }
+/* Exact APA text; only the styling helps scanning: paper title dark and slightly bolder,
+   authors / year / journal in soft gray, her name and the DOI link stay dark */
 .pub-list { margin: 0; padding: 0; list-style: none; }
-.pub-list li { margin-bottom: 0.9em; }
+.pub-list li { margin-bottom: 0.9em; color: var(--text-2); }
 .pub-list li:last-child { margin-bottom: 0; }
+.pub-list strong, .pub-list a { color: var(--text); }
+.pub-title { color: var(--text); font-weight: 500; }
 
 /* ---------- Footer ---------- */
 footer { flex: none; border-top: 1px solid var(--line); }
@@ -192,8 +213,8 @@ footer { flex: none; border-top: 1px solid var(--line); }
     max-height: calc(100vh - var(--bar-h));
     max-height: calc(100dvh - var(--bar-h));
     z-index: 9;
-    background: var(--band);
-    border-bottom: 1px solid var(--line);
+    background: var(--bar-bg);
+    box-shadow: var(--menu-shadow);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 4px var(--edge) 8px;
@@ -202,6 +223,7 @@ footer { flex: none; border-top: 1px solid var(--line); }
   }
   body.mnav-open .mnav { opacity: 1; visibility: visible; transition: opacity 150ms ease; }
   body.mnav-open { overflow: hidden; }
+  body.mnav-open .bar { box-shadow: none; }   /* bar + open menu = one white layer, no shadow between them */
 
   /* Page behind the open phone menu: blurred and faded, same as the laptop dropdown */
   body.mnav-open main,
@@ -260,6 +282,7 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .topic-top { display: flex; flex-direction: column; gap: 24px; }
   .topic-img { order: -1; width: 70%; max-width: 300px; align-self: center; }
   .pubs { margin-top: 40px; }
+  .pubs.raised { padding: 20px 18px; border-radius: 18px; margin-bottom: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
