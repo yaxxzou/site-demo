@@ -157,7 +157,7 @@ h1 {
 /* TRIAL (2026-12-01): "Selected publications" as a raised section in the SAME gray as the page;
    only light and shadow make it pop up. One style per page for comparison:
    A = soft elevation (HTI), C2 = neumorphism pressed in (Cognitive Enhancement), C1 = neumorphism raised (Metacognition); B = layered depth (kept, unused) */
-.pubs.raised { background: var(--band); border-radius: 22px; padding: clamp(22px, 3vw, 36px); margin-bottom: clamp(32px, 6vh, 56px); }
+.pubs.raised { background: var(--band); border-radius: 22px; padding: clamp(22px, 3vw, 36px); margin-top: clamp(80px, 14vh, 144px);   /* double the original gap (7vh) */ margin-bottom: clamp(32px, 6vh, 56px); }
 .pubs.depth-a  { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07); }
 .pubs.depth-b  { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(0, 0, 0, 0.08); }
 .pubs.depth-c1 { box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.10), -8px -8px 20px rgba(255, 255, 255, 1); }
@@ -282,7 +282,7 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .topic-top { display: flex; flex-direction: column; gap: 24px; }
   .topic-img { order: -1; width: 70%; max-width: 300px; align-self: center; }
   .pubs { margin-top: 40px; }
-  .pubs.raised { padding: 20px 18px; border-radius: 18px; margin-bottom: 32px; }
+  .pubs.raised { padding: 20px 18px; border-radius: 18px; margin-top: 80px; margin-bottom: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
