@@ -57,6 +57,21 @@ nav { height: 100%; }
 /* While the Research Areas dropdown is open, the current page's underline (e.g. CV) fades out, so only the open
    menu and the item being pointed at are underlined (option A, 2026-12-02) */
 body.menu-open .menu > li:not(.open) > a.current { background-size: 0% 2px; }
+/* Hovering another top item (e.g. Home while on the CV page): the current page's underline thins to 1px and the
+   hovered item has 2px (2026-12-02). Not while the Research Areas dropdown is open (that rule above fades it). */
+body:not(.menu-open) .menu:has(> li > a:hover) > li > a.current:not(:hover) { background-size: 100% 1px; }
+/* Line weights in the Research Areas dropdown (2026-12-02):
+   - Not on a research page: with the pointer anywhere in the column of sub-items (gaps included), Research Areas
+     thins to 1px so the sub-item is the stronger line; on Research Areas itself or the empty dropdown area: 2px.
+   - On a research page (a sub-item is already the current page): while the dropdown is open, Research Areas is
+     always 1px and the current sub-item 2px; with the pointer anywhere in the column (gaps included) only the
+     item under the pointer is underlined (none in a gap); on the empty dropdown area the current one shows again.
+   - Dropdown closed: Research Areas is back to 2px. */
+.menu > li.has-sub:has(.panel ul:hover) > a,
+.menu > li.has-sub:has(.panel a:focus-visible) > a,
+.menu > li.has-sub.open:has(.panel a.current) > a { background-size: 100% 1px; }
+.panel ul:hover a.current:not(:hover),
+.panel ul:has(a:focus-visible) a.current:not(:focus-visible) { background-size: 0% 2px; }
 
 /* Dropdown panel: hangs under the bar, full width, white like the bar */
 .panel {
@@ -70,7 +85,7 @@ body.menu-open .menu > li:not(.open) > a.current { background-size: 0% 2px; }
 }
 .has-sub.open .panel { opacity: 1; visibility: visible; transition: opacity 150ms ease; }
 .panel-inner { padding-top: 18px; padding-bottom: 26px; }
-.panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: max-content; }   /* the "column" = as wide as the longest item */
 .panel a { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
 .panel a:hover,
 .panel a.current { background-size: 100% 2px; }
