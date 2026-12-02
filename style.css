@@ -404,6 +404,10 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .mnav .sub a { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
   .mnav .sub a.current,
   .mnav .sub a:active { background-size: 100% 2px; }
+  /* Research Areas open: the current page's underline elsewhere (e.g. CV) fades; on a research page the
+     "Research Areas" label fades too, so only the current sub-item (e.g. Metacognition) is underlined (2026-12-02) */
+  .mnav:has(.sub.open) .row > a.current { background-size: 0% 2px; }
+  .row-btn[aria-expanded="true"] .label.current { background-size: 0% 2px; }
 }
 
 /* ---------- Phone layout ---------- */

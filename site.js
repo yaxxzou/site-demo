@@ -51,6 +51,11 @@ document.querySelectorAll('.row-btn').forEach(btn => btn.addEventListener('click
   btn.setAttribute('aria-expanded', String(open));
   sub.classList.toggle('open', open);
 }));
+// On a research page (e.g. Metacognition), the sub-menu starts open, showing the current page underlined
+document.querySelectorAll('.row-btn').forEach(btn => {
+  const sub = document.getElementById(btn.getAttribute('aria-controls'));
+  if (sub && sub.querySelector('a.current')) { btn.setAttribute('aria-expanded', 'true'); sub.classList.add('open'); }
+});
 
 // ---------- Layout helpers ----------
 // Line up the dropdown list under its menu item
