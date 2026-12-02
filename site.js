@@ -138,3 +138,28 @@ if (cvIndex) {
   window.addEventListener('resize', () => { current = -1; onScroll(); });
   update();
 }
+
+// ---------- Publications page: "copy citation" buttons ----------
+// Copies the reference as plain text (no colours or formatting) and shows a ✓ for a moment.
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(() => copyFallback(text));
+  return copyFallback(text);
+}
+function copyFallback(text) {
+  return new Promise((resolve, reject) => {      // fallback for older browsers / blocked clipboard
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+    ta.remove();
+  });
+}
+document.querySelectorAll('.copy-cite').forEach(btn => btn.addEventListener('click', () => {
+  const text = btn.parentElement.querySelector('.ref').textContent.replace(/\s+/g, ' ').trim();
+  copyText(text).then(() => {
+    btn.classList.add('done');
+    btn.setAttribute('aria-label', 'Citation copied');
+    setTimeout(() => { btn.classList.remove('done'); btn.setAttribute('aria-label', 'Copy citation'); }, 1600);
+  }).catch(() => {});
+}));
+

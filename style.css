@@ -229,6 +229,42 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .cv-timeline > li:last-child::before { display: none; }
 .cv-timeline .cv-date { display: block; font-size: 0.88em; margin-bottom: 0.15em; }
 
+/* ---------- PUBLICATIONS PAGE (same layout as the CV: cards, side index / glass capsule) ---------- */
+.pubpage h1 { margin-bottom: clamp(32px, 6vh, 56px); }
+.sec-note { font-size: 15px; color: var(--text-2); margin: calc(var(--fs) * -0.4) 0 calc(var(--fs) * 1.1); }
+/* Small year headings inside the two long cards */
+.ref-year { font-size: 14px; font-weight: 600; color: var(--text-2); letter-spacing: 0.02em; margin: 1.8em 0 0.8em; padding-bottom: 0.45em; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.cv-sec h2 + .ref-year { margin-top: 0; }
+/* References: exact APA text; paper title dark and slightly bolder, the rest gray, her name dark; red squares */
+.ref-list { list-style: none; margin: 0; padding: 0; font-size: var(--fs); line-height: 1.55; }
+.ref-list > li { position: relative; padding-left: 1.1em; margin-bottom: 0.9em; color: var(--text-2); }
+.ref-list > li:last-child { margin-bottom: 0; }
+.ref-list > li::before { content: ""; position: absolute; left: 0.15em; top: 0.62em; width: 0.38em; height: 0.38em; background: var(--red); }
+.ref strong, .ref a { color: var(--text); }
+.ref .pub-title { color: var(--text); font-weight: 500; }
+.ref a { overflow-wrap: anywhere; }
+/* Red "copy citation" icon, lined up on the right of each publication */
+.ref-list > li.has-copy { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 0.8em; align-items: start; }
+.copy-cite {
+  display: grid; place-items: center; width: 34px; height: 34px; margin-top: -0.25em;
+  border: 0; border-radius: 10px; background: transparent; color: var(--red); cursor: pointer; padding: 0;
+  transition: background-color 150ms ease;
+}
+.copy-cite:hover { background: rgba(214, 0, 43, 0.08); }
+.copy-cite:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.copy-cite svg { grid-area: 1 / 1; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: opacity 150ms ease, transform 150ms ease; }
+.copy-cite .ic-done { opacity: 0; transform: scale(0.6); }
+.copy-cite.done .ic-copy { opacity: 0; transform: scale(0.6); }
+.copy-cite.done .ic-done { opacity: 1; transform: none; }
+/* Success feedback: the check mark turns green (iOS-style "done"); a darker green so it stays readable */
+.copy-cite.done { color: #248A3D; background: rgba(36, 138, 61, 0.1); }
+/* Talk types ("Invited Talk", "Poster" …) as small outlined pills (option B, chosen 2026-12-02) */
+.pub-tag {
+  display: inline-block; font-size: 0.78em; line-height: 1.25; padding: 0.18em 0.65em; border-radius: 999px;
+  margin-left: 0.35em; vertical-align: 0.08em; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2);
+}
+
 /* ---------- Footer ---------- */
 footer { flex: none; border-top: 1px solid var(--line); }
 .foot-inner { padding-top: 10px; padding-bottom: 10px; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--text-2); }
