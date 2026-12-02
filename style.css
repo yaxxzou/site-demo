@@ -430,7 +430,7 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .pubs.raised { margin-top: 80px; margin-bottom: 32px; }
 
   .pubpage .cv-sec::before { left: 18px; }     /* line up with the card padding on phones */
-  body.cv:not(.pubpage) .cv-sec { padding-top: 10px; }
+  body.cv:not(.pubpage) .cv-sec { padding-top: 16px; }   /* phone: trial 16px (was 10px; original 20px) */
 
   /* CONTACT: cards stacked, two tiles per row */
   .contact-grid { gap: 40px; }                 /* doubled on phones (2026-12-02) */
