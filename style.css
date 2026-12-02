@@ -176,6 +176,10 @@ h1 {
 .pub-list li:last-child { margin-bottom: 0; }
 .pub-list strong, .pub-list a { color: var(--text); }
 .pub-title { color: var(--text); font-weight: 500; }
+/* "All publications →" at the bottom of the card: leads to the full Publications page (red underline on hover, like the menu) */
+.pubs-more { margin: calc(var(--fs) * 1.3) 0 0; font-size: 15px; font-weight: 500; }
+.pubs-more .arrow { display: inline-block; margin-left: 0.3em; transition: transform 200ms ease; }
+.pubs-more a:hover .arrow { transform: translateX(3px); }
 
 /* ---------- CV PAGE ---------- */
 html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their section */
