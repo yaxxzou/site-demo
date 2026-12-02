@@ -193,8 +193,6 @@ h1 {
 .cv-list > li { padding: 0.75em 0; border-top: 1px solid rgba(0, 0, 0, 0.08); }
 .cv-list > li:first-child { border-top: 0; padding-top: 0; }
 .cv-list > li:last-child { padding-bottom: 0; }
-/* DATE COLUMN style: date on the left (gray, digits lined up), entry on the right */
-.cv-dated > li { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 1.5em; }
 .cv-date { color: var(--text-2); font-variant-numeric: tabular-nums; }
 .cv-title { color: var(--text); font-weight: 500; }
 .cv-more { display: block; color: var(--text-2); }
@@ -202,7 +200,7 @@ h1 {
 .cv-list a { color: var(--text); overflow-wrap: anywhere; }
 .cv-text-list { font-size: var(--fs); line-height: 1.6; color: var(--text); margin: 0; }
 
-/* TIMELINE style (trial, compare with the date column): a thin line with a red dot per entry,
+/* TIMELINE style for dated CV sections (chosen 2026-12-02): a thin line with a red ring per entry,
    date small and gray above the entry. Filled dot = ongoing ("since …" / "… – ongoing"). */
 .cv-timeline > li { position: relative; border-top: 0; padding: 0 0 1.2em 1.9em; }
 .cv-timeline > li:last-child { padding-bottom: 0; }
@@ -327,15 +325,13 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .raised { padding: 20px 18px; border-radius: 18px; }
   .pubs.raised { margin-top: 80px; margin-bottom: 32px; }
 
-  /* CV: date moves above the entry, small and gray */
+  /* CV */
   .cv main { padding-top: 28px; padding-bottom: 40px; }
   .cv h1 { font-size: 28px; }
   .cv-dot { display: none; }                 /* email on its own line */
   .cv-sub a { display: table; margin-top: 2px; }
   .cv-jump { gap: 6px 16px; margin-bottom: 32px; }
   .cv-sec { margin-bottom: 24px; }
-  .cv-dated > li { display: block; }
-  .cv-dated .cv-date { display: block; font-size: 15px; margin-bottom: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
