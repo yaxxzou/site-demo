@@ -244,7 +244,9 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .ref .pub-title { color: var(--text); font-weight: 500; }
 .ref a { overflow-wrap: anywhere; }
 /* Red "copy citation" icon, lined up on the right of each publication */
-.ref-list > li.has-copy { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 0.8em; align-items: start; }
+/* Also used for "Selected publications" on the Research Areas pages */
+.ref-list > li.has-copy,
+.pub-list > li.has-copy { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 0.8em; align-items: start; }
 .copy-cite {
   display: grid; place-items: center; width: 34px; height: 34px; margin-top: -0.25em;
   border: 0; border-radius: 10px; background: transparent; color: var(--red); cursor: pointer; padding: 0;
