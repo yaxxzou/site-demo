@@ -199,7 +199,7 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .cv-index a::before { content: ""; position: absolute; left: -1.5px; top: 4px; bottom: 4px; width: 2px; background: var(--red); transform: scaleY(0); transition: transform 200ms ease; }
 .cv-index a.active { color: var(--text); font-weight: 500; }
 .cv-index a.active::before { transform: scaleY(1); }
-.cv-sec { margin-bottom: clamp(28px, 4vh, 40px); scroll-margin-top: calc(var(--bar-h) + 24px); }
+.cv-sec { margin-bottom: clamp(56px, 8vh, 80px);   /* doubled 2026-12-02 so cards are clearly apart */ scroll-margin-top: calc(var(--bar-h) + 24px); }
 /* Rows: thin lines between entries */
 .cv-list { list-style: none; margin: 0; padding: 0; font-size: var(--fs); line-height: 1.5; }
 .cv-list > li { padding: 0.75em 0; border-top: 1px solid rgba(0, 0, 0, 0.08); }
@@ -246,6 +246,7 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .ref-list > li::before { content: ""; position: absolute; left: 0.15em; top: 0.62em; width: 0.38em; height: 0.38em; background: var(--red); }
 .ref strong, .ref a { color: var(--text); }
 .ref .pub-title { color: var(--text); font-weight: 500; }
+.ref { overflow-wrap: break-word; }   /* very long words (e.g. German compounds) wrap instead of running into the copy icon */
 .ref a { overflow-wrap: anywhere; }
 /* Red "copy citation" icon, lined up on the right of each publication */
 /* Also used for "Selected publications" on the Research Areas pages */
@@ -266,8 +267,8 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .copy-cite.done { color: #248A3D; background: rgba(36, 138, 61, 0.1); }
 /* Talk types ("Invited Talk", "Poster" …) as small outlined pills (option B, chosen 2026-12-02) */
 .pub-tag {
-  display: inline-block; font-size: 0.78em; line-height: 1.25; padding: 0.18em 0.65em; border-radius: 999px;
-  margin-left: 0.35em; vertical-align: 0.08em; white-space: nowrap;
+  display: inline-block; font-size: 0.78em; line-height: 1.25; padding: 0.18em 0.65em; border-radius: 1em;
+  margin-left: 0.35em; vertical-align: 0.08em; max-width: 100%;   /* short labels stay on one line; a very long one may wrap */
   box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2);
 }
 
@@ -301,6 +302,12 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .tile .c-ic { width: 32px; height: 32px; background: var(--band); box-shadow: none; transition: color 200ms ease; }
 .tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
 .tile:hover .c-ic { color: var(--red); }
+
+/* TRIAL (2026-12-02): a short Bern-red mark so each card's title catches the eye while scrolling.
+   CV page = option 1 (bar above the title); Publications page = option 4 (tab on the card's top edge). */
+body.cv:not(.pubpage) .cv-sec h2::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--red); margin-bottom: 12px; }
+.pubpage .cv-sec { position: relative; }
+.pubpage .cv-sec::before { content: ""; position: absolute; top: 0; left: clamp(22px, 3vw, 36px); width: 32px; height: 3px; border-radius: 0 0 2px 2px; background: var(--red); }
 
 /* ---------- Footer ---------- */
 footer { flex: none; border-top: 1px solid var(--line); }
@@ -420,7 +427,10 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .raised { padding: 20px 18px; border-radius: 18px; }
   .pubs.raised { margin-top: 80px; margin-bottom: 32px; }
 
+  .pubpage .cv-sec::before { left: 18px; }     /* line up with the card padding on phones */
+
   /* CONTACT: cards stacked, two tiles per row */
+  .contact-grid { gap: 40px; }                 /* doubled on phones (2026-12-02) */
   .contact main { padding-top: 28px; padding-bottom: 40px; }
   .contact h1 { font-size: 28px; margin-bottom: 24px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -462,7 +472,7 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .cv-index li { flex: none; }
   .cv-index a { padding: 6px 12px; border-radius: 999px; font-size: 14px; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
   .cv-index a.active { background: rgba(255, 255, 255, 0.9); color: var(--text); font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
-  .cv-sec { margin-bottom: 24px; }
+  .cv-sec { margin-bottom: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
