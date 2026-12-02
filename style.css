@@ -54,6 +54,9 @@ nav { height: 100%; }
 .menu > li > a:hover,
 .menu > li.open > a,
 .menu > li > a.current { background-size: 100% 2px; }
+/* While the Research Areas dropdown is open, the current page's underline (e.g. CV) fades out, so only the open
+   menu and the item being pointed at are underlined (option A, 2026-12-02) */
+body.menu-open .menu > li:not(.open) > a.current { background-size: 0% 2px; }
 
 /* Dropdown panel: hangs under the bar, full width, white like the bar */
 .panel {
