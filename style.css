@@ -303,11 +303,11 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
 .tile:hover .c-ic { color: var(--red); }
 
-/* A short Bern-red bar above each card title on the CV and Publications pages, so the start of every
-   section catches the eye while scrolling (option 1, chosen 2026-12-02). Not on the Contact page. */
-body.cv .cv-sec h2::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--red); margin-bottom: 10px; }
+/* A short Bern-red bar above the title of every raised card (CV, Publications, Contact, and "Selected
+   publications" on the Research Areas pages), so the start of each section catches the eye (chosen 2026-12-02). */
+.raised > h2::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--red); margin-bottom: 10px; }
 /* the bar takes the place of some top padding, so the title stays about where it was without the bar */
-body.cv .cv-sec { padding-top: clamp(14px, 2vw, 24px); }
+.raised { padding-top: clamp(14px, 2vw, 24px); }
 
 /* ---------- Footer ---------- */
 footer { flex: none; border-top: 1px solid var(--line); }
@@ -427,7 +427,7 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .raised { padding: 20px 18px; border-radius: 18px; }
   .pubs.raised { margin-top: 80px; margin-bottom: 32px; }
 
-  body.cv .cv-sec { padding-top: 16px; }   /* phone: 16px above the red bar (decided 2026-12-02) */
+  .raised { padding-top: 16px; }   /* phone: 16px above the red bar (decided 2026-12-02) */
 
   /* CONTACT: cards stacked, two tiles per row */
   .contact-grid { gap: 40px; }                 /* doubled on phones (2026-12-02) */
