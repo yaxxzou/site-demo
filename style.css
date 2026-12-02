@@ -207,6 +207,10 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .cv-gray { color: var(--text-2); }
 .cv-list a { color: var(--text); overflow-wrap: anywhere; }
 .cv-text-list { font-size: var(--fs); line-height: 1.6; color: var(--text); margin: 0; }
+/* Reviewer Activity: one journal per line in columns (3 on wide laptops), red squares like on Home */
+.cv-journals { list-style: none; margin: 0; padding: 0; columns: 3 15em; column-gap: 2.5em; font-size: var(--fs); line-height: 1.5; }
+.cv-journals li { break-inside: avoid; position: relative; padding: 0.2em 0 0.2em 1.1em; }
+.cv-journals li::before { content: ""; position: absolute; left: 0.15em; top: 0.77em; width: 0.38em; height: 0.38em; background: var(--red); }
 
 /* TIMELINE style for dated CV sections (chosen 2026-12-02): a thin line with a red ring per entry,
    date small and gray above the entry. Filled dot = ongoing ("since …" / "… – ongoing"). */
@@ -349,6 +353,11 @@ footer { flex: none; border-top: 1px solid var(--line); }
      names; it appears after scrolling past the title, and the current section sits in a brighter
      inner pill (like iOS tab bars) */
   .cv .foot-inner { padding-bottom: 76px; }  /* room so the capsule never covers the footer at the very end */
+  /* Reviewer Activity on phones: names flow as text, separated by soft gray dots (keeps the card short) */
+  .cv-journals { columns: auto; }
+  .cv-journals li { display: inline; padding: 0; }
+  .cv-journals li::before { display: none; }
+  .cv-journals li:not(:last-child)::after { content: "·"; color: var(--link-line); padding: 0 0.45em; }
   .cv-index {
     position: fixed; z-index: 8;
     top: auto; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom));
