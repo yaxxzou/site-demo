@@ -305,7 +305,9 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 
 /* TRIAL (2026-12-02): a short Bern-red mark so each card's title catches the eye while scrolling.
    CV page = option 1 (bar above the title); Publications page = option 4 (tab on the card's top edge). */
-body.cv:not(.pubpage) .cv-sec h2::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--red); margin-bottom: 12px; }
+body.cv:not(.pubpage) .cv-sec h2::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--red); margin-bottom: 10px; }
+/* the bar takes the place of some top padding, so the title stays about where it was without the bar */
+body.cv:not(.pubpage) .cv-sec { padding-top: clamp(14px, 2vw, 24px); }
 .pubpage .cv-sec { position: relative; }
 .pubpage .cv-sec::before { content: ""; position: absolute; top: 0; left: clamp(22px, 3vw, 36px); width: 32px; height: 3px; border-radius: 0 0 2px 2px; background: var(--red); }
 
@@ -428,6 +430,7 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .pubs.raised { margin-top: 80px; margin-bottom: 32px; }
 
   .pubpage .cv-sec::before { left: 18px; }     /* line up with the card padding on phones */
+  body.cv:not(.pubpage) .cv-sec { padding-top: 10px; }
 
   /* CONTACT: cards stacked, two tiles per row */
   .contact-grid { gap: 40px; }                 /* doubled on phones (2026-12-02) */
