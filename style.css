@@ -353,11 +353,8 @@ footer { flex: none; border-top: 1px solid var(--line); }
      names; it appears after scrolling past the title, and the current section sits in a brighter
      inner pill (like iOS tab bars) */
   .cv .foot-inner { padding-bottom: 76px; }  /* room so the capsule never covers the footer at the very end */
-  /* Reviewer Activity on phones: names flow as text, separated by soft gray dots (keeps the card short) */
-  .cv-journals { columns: auto; }
-  .cv-journals li { display: inline; padding: 0; }
-  .cv-journals li::before { display: none; }
-  .cv-journals li:not(:last-child)::after { content: "·"; color: var(--link-line); padding: 0 0.45em; }
+  /* Reviewer Activity on phones: one journal per line (a single column) */
+  .cv-journals { columns: 1; }
   .cv-index {
     position: fixed; z-index: 8;
     top: auto; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom));
