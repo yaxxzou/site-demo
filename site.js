@@ -163,3 +163,13 @@ document.querySelectorAll('.copy-cite').forEach(btn => btn.addEventListener('cli
   }).catch(() => {});
 }));
 
+
+// ---------- Contact page: "Copy address" button ----------
+// Copies the email address; the button turns green with a check and says "Copied" for a moment.
+document.querySelectorAll('.copy-email').forEach(btn => btn.addEventListener('click', () => {
+  const label = btn.querySelector('.lbl');
+  copyText(btn.dataset.copy).then(() => {
+    btn.classList.add('done'); label.textContent = 'Copied';
+    setTimeout(() => { btn.classList.remove('done'); label.textContent = 'Copy address'; }, 1800);
+  }).catch(() => {});
+}));
