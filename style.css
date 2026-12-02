@@ -103,7 +103,8 @@ h1 {
 }
 /* Links in running text (option E): faint gray underline at rest, red and thicker on hover,
    plus a small ↗ for links that leave the site */
-.prose a {
+.prose a,
+.cv-link a {
   word-break: break-word;
   text-decoration: underline;
   text-decoration-color: var(--link-line);
@@ -111,8 +112,10 @@ h1 {
   text-underline-offset: 0.25em;
   transition: text-decoration-color 150ms ease;
 }
-.prose a:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-.prose a[href^="http"]::after {
+.prose a:hover,
+.cv-link a:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.prose a[href^="http"]::after,
+.cv-link a[href^="http"]::after {
   content: "\2009↗";
   display: inline-block;     /* keeps the arrow out of the underline */
   font-size: 0.8em;
@@ -154,10 +157,12 @@ h1 {
 .topic-img.lift img { filter: brightness(1.11); }
 /* "Selected publications": bold and a little larger than body text, so the section stands out */
 .pubs { margin-top: clamp(40px, 7vh, 72px); }
-/* "Selected publications" as a raised block in the SAME gray as the page; only a soft shadow makes it
-   pop up (style A, chosen by Sandra 2026-12-02) */
-.pubs.raised { background: var(--band); border-radius: 22px; padding: clamp(22px, 3vw, 36px); margin-top: clamp(80px, 14vh, 144px); margin-bottom: clamp(32px, 6vh, 56px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07); }
-.pubs h2 {
+/* Raised block in the SAME gray as the page; only a soft shadow makes it pop up
+   (style A, chosen by Sandra 2026-12-02). Used for "Selected publications" and the CV sections. */
+.raised { background: var(--band); border-radius: 22px; padding: clamp(22px, 3vw, 36px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07); }
+.pubs.raised { margin-top: clamp(80px, 14vh, 144px); margin-bottom: clamp(32px, 6vh, 56px); }   /* double the original gap */
+.pubs h2,
+.cv-sec h2 {
   font-size: calc(var(--fs) * 1.35);
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -171,6 +176,48 @@ h1 {
 .pub-list li:last-child { margin-bottom: 0; }
 .pub-list strong, .pub-list a { color: var(--text); }
 .pub-title { color: var(--text); font-weight: 500; }
+
+/* ---------- CV PAGE ---------- */
+.cv main { padding-top: clamp(24px, 6vh, 72px); padding-bottom: 72px; }
+.cv h1 { margin-bottom: calc(var(--fs) * 0.6); }
+.cv-sub { font-size: var(--fs); color: var(--text-2); margin: 0 0 calc(var(--fs) * 1.4); }
+.cv-sub a { color: var(--text); }
+.cv-dot { margin: 0 0.4em; }
+/* "Jump to" row: section names under the title, red underline on hover like the menu */
+.cv-jump { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0 0 clamp(40px, 7vh, 64px); padding: 0; font-size: 14px; }
+.cv-jump a { color: var(--text-2); }
+.cv-jump a:hover { color: var(--text); }
+.cv-sec { margin-bottom: clamp(28px, 4vh, 40px); scroll-margin-top: calc(var(--bar-h) + 24px); }
+/* Rows: thin lines between entries */
+.cv-list { list-style: none; margin: 0; padding: 0; font-size: var(--fs); line-height: 1.5; }
+.cv-list > li { padding: 0.75em 0; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.cv-list > li:first-child { border-top: 0; padding-top: 0; }
+.cv-list > li:last-child { padding-bottom: 0; }
+/* DATE COLUMN style: date on the left (gray, digits lined up), entry on the right */
+.cv-dated > li { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 1.5em; }
+.cv-date { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.cv-title { color: var(--text); font-weight: 500; }
+.cv-more { display: block; color: var(--text-2); }
+.cv-gray { color: var(--text-2); }
+.cv-list a { color: var(--text); overflow-wrap: anywhere; }
+.cv-text-list { font-size: var(--fs); line-height: 1.6; color: var(--text); margin: 0; }
+
+/* TIMELINE style (trial, compare with the date column): a thin line with a red dot per entry,
+   date small and gray above the entry. Filled dot = ongoing ("since …" / "… – ongoing"). */
+.cv-timeline > li { position: relative; border-top: 0; padding: 0 0 1.2em 1.9em; }
+.cv-timeline > li:last-child { padding-bottom: 0; }
+.cv-timeline > li::after {            /* the dot */
+  content: ""; position: absolute; left: 0; top: 0.32em;
+  width: 0.7em; height: 0.7em; border-radius: 50%;
+  border: 2px solid var(--red); background: var(--band); box-sizing: border-box;
+}
+.cv-timeline > li.now::after { background: var(--red); }
+.cv-timeline > li::before {           /* the line down to the next dot */
+  content: ""; position: absolute; left: calc(0.35em - 0.75px); top: 1.15em; bottom: -0.25em;
+  width: 1.5px; background: var(--line);
+}
+.cv-timeline > li:last-child::before { display: none; }
+.cv-timeline .cv-date { display: block; font-size: 0.88em; margin-bottom: 0.15em; }
 
 /* ---------- Footer ---------- */
 footer { flex: none; border-top: 1px solid var(--line); }
@@ -277,7 +324,18 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .topic-top { display: flex; flex-direction: column; gap: 24px; }
   .topic-img { order: -1; width: 70%; max-width: 300px; align-self: center; }
   .pubs { margin-top: 40px; }
-  .pubs.raised { padding: 20px 18px; border-radius: 18px; margin-top: 80px; margin-bottom: 32px; }
+  .raised { padding: 20px 18px; border-radius: 18px; }
+  .pubs.raised { margin-top: 80px; margin-bottom: 32px; }
+
+  /* CV: date moves above the entry, small and gray */
+  .cv main { padding-top: 28px; padding-bottom: 40px; }
+  .cv h1 { font-size: 28px; }
+  .cv-dot { display: none; }                 /* email on its own line */
+  .cv-sub a { display: table; margin-top: 2px; }
+  .cv-jump { gap: 6px 16px; margin-bottom: 32px; }
+  .cv-sec { margin-bottom: 24px; }
+  .cv-dated > li { display: block; }
+  .cv-dated .cv-date { display: block; font-size: 15px; margin-bottom: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
