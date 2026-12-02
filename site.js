@@ -98,3 +98,43 @@ window.addEventListener('resize', layout);
 window.addEventListener('load', layout);
 document.fonts.ready.then(layout);
 layout();
+
+// ---------- CV page: section index ----------
+// Marks the section being read (laptop side list: red marker; phone capsule: brighter inner pill),
+// and on phones shows the floating capsule only after scrolling past the page title.
+const cvIndex = document.querySelector('.cv-index');
+if (cvIndex) {
+  const links = [...cvIndex.querySelectorAll('a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  const title = document.querySelector('main h1');
+  const strip = cvIndex.querySelector('ul');
+  const isPhone = () => window.innerWidth <= 760;
+  let current = -1, ticking = false;
+
+  function update() {
+    ticking = false;
+    const barH = document.querySelector('.bar').offsetHeight;
+    // Current section = the last one whose top has reached the upper third of the screen;
+    // at the very bottom of the page, the last section
+    const line = barH + window.innerHeight * 0.3;
+    let idx = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+    if (idx !== current) {
+      current = idx;
+      links.forEach((a, i) => a.classList.toggle('active', i === idx));
+      links.forEach((a, i) => i === idx ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+      // Phone: slide the capsule so the current name is in view (centred)
+      if (isPhone()) {
+        const a = links[idx];
+        strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    }
+    // Phone: capsule appears once the title has scrolled up under the top bar
+    cvIndex.classList.toggle('show', isPhone() && title.getBoundingClientRect().bottom < barH);
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { current = -1; onScroll(); });
+  update();
+}

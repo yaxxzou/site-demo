@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261202b">
+<link rel="stylesheet" href="style.css?v=20261202c">
 </head>
 <body class="cv">
 
@@ -66,22 +66,26 @@
   <h1>Curriculum Vitae</h1>
   <p class="cv-sub cv-link">Dr. rer. nat. Sandra Grinschgl, MSc, BSc<span class="cv-dot">·</span><a href="mailto:sandra.grinschgl@unibe.ch">sandra.grinschgl@unibe.ch</a></p>
 
-  <nav aria-label="Sections of this page">
-    <ul class="cv-jump">
-      <li><a class="u-red" href="#education">Education</a></li>
-      <li><a class="u-red" href="#work">Work Experience</a></li>
-      <li><a class="u-red" href="#teaching">Teaching</a></li>
-      <li><a class="u-red" href="#supervision">Supervision and Leadership</a></li>
-      <li><a class="u-red" href="#awards">Awards</a></li>
-      <li><a class="u-red" href="#funding">Third Party Funding</a></li>
-      <li><a class="u-red" href="#academic">Academic Service</a></li>
-      <li><a class="u-red" href="#community">Community Service</a></li>
-      <li><a class="u-red" href="#international">International Experience</a></li>
-      <li><a class="u-red" href="#societies">Society Member of</a></li>
-      <li><a class="u-red" href="#reviewer">Reviewer Activity for</a></li>
-    </ul>
-  </nav>
+  <div class="cv-layout">
+    <!-- Section index: sticky side list on laptops, a row under the title on tablets,
+         a floating glass capsule at the bottom on phones (appears after scrolling past the title) -->
+    <nav class="cv-index" aria-label="Sections of this page">
+      <ul>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#supervision">Supervision</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#funding">Funding</a></li>
+        <li><a href="#academic">Academic Service</a></li>
+        <li><a href="#community">Community Service</a></li>
+        <li><a href="#international">International</a></li>
+        <li><a href="#societies">Societies</a></li>
+        <li><a href="#reviewer">Reviewing</a></li>
+      </ul>
+    </nav>
 
+    <div class="cv-body">
   <section class="cv-sec raised" id="education" aria-labelledby="h-education">
     <h2 id="h-education">Education</h2>
     <ul class="cv-link cv-list cv-timeline">
@@ -203,6 +207,8 @@
     <h2 id="h-reviewer">Reviewer Activity for</h2>
     <p class="cv-text-list">Behavior &amp; Information Technology, American Journal of Psychology, DGPS Meeting 2022, Developmental Psychology, Journal of Intelligence, Frontiers in Psychology, Knowledge, Journal of Personalized Medicine, F1000 Research, Behavior Research Methods, Educational Psychology Review, Qeios, Journal of Clinical Medicine, Memory &amp; Cognition, Neuropsychology, Cognitive Research: Principles and Implications, Quarterly Journal of Experimental Psychology, Journal of Neurology Research, DGPS Meeting 2024, Psychonomic Bulletin &amp; Review, Applied Cognitive Psychology, Discover Psychology, Current Psychology, Nature Reviews Psychology, Cognitive Research: Principles and Implications, Journal of Cognitive Enhancement, International Journal of Human-Computer Interaction, French National Research Agency, Journal of Cognitive Psychology, npj Science of Learning, Review of Philosophy and Psychology, Psychological Science, Perspectives on Psychological Science, ASAP Bio Crowd Review</p>
   </section>
+    </div>
+  </div>
 </main>
 
 <footer>
@@ -211,6 +217,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261202b"></script>
+<script src="site.js?v=20261202c"></script>
 </body>
 </html>

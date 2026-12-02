@@ -178,15 +178,23 @@ h1 {
 .pub-title { color: var(--text); font-weight: 500; }
 
 /* ---------- CV PAGE ---------- */
+html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their section */
 .cv main { padding-top: clamp(24px, 6vh, 72px); padding-bottom: 72px; }
 .cv h1 { margin-bottom: calc(var(--fs) * 0.6); }
-.cv-sub { font-size: var(--fs); color: var(--text-2); margin: 0 0 calc(var(--fs) * 1.4); }
+.cv-sub { font-size: var(--fs); color: var(--text-2); margin: 0 0 clamp(32px, 6vh, 56px); }
 .cv-sub a { color: var(--text); }
 .cv-dot { margin: 0 0.4em; }
 /* "Jump to" row: section names under the title, red underline on hover like the menu */
-.cv-jump { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0 0 clamp(40px, 7vh, 64px); padding: 0; font-size: 14px; }
-.cv-jump a { color: var(--text-2); }
-.cv-jump a:hover { color: var(--text); }
+/* Section index. LAPTOP: a sticky list on the left, next to the cards; the section being read
+   gets a red marker on the line (like the menu's red underline, but vertical) */
+.cv-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+.cv-index { position: sticky; top: calc(var(--bar-h) + 28px); height: auto; }   /* height: the top-bar rule gives every nav full height */
+.cv-index ul { list-style: none; margin: 0; padding: 0; border-left: 1.5px solid var(--line); font-size: 14px; }
+.cv-index a { display: block; position: relative; padding: 5px 0 5px 14px; color: var(--text-2); transition: color 150ms ease; }
+.cv-index a:hover { color: var(--text); }
+.cv-index a::before { content: ""; position: absolute; left: -1.5px; top: 4px; bottom: 4px; width: 2px; background: var(--red); transform: scaleY(0); transition: transform 200ms ease; }
+.cv-index a.active { color: var(--text); font-weight: 500; }
+.cv-index a.active::before { transform: scaleY(1); }
 .cv-sec { margin-bottom: clamp(28px, 4vh, 40px); scroll-margin-top: calc(var(--bar-h) + 24px); }
 /* Rows: thin lines between entries */
 .cv-list { list-style: none; margin: 0; padding: 0; font-size: var(--fs); line-height: 1.5; }
@@ -228,6 +236,13 @@ footer { flex: none; border-top: 1px solid var(--line); }
 
 /* Below ~980px the five menu items no longer fit in one row: switch to the menu icon */
 @media (max-width: 980px) {
+  /* CV, tablets: the index becomes a simple row of names above the cards */
+  .cv-layout { display: block; }
+  .cv-index { position: static; margin-bottom: 40px; }
+  .cv-index ul { display: flex; flex-wrap: wrap; gap: 6px 20px; border-left: 0; }
+  .cv-index a { padding: 0; }
+  .cv-index a::before { display: none; }
+
   nav[aria-label="Main"] { display: none; }
 
   /* Menu icon: two short lines (Apple-style); becomes an × when the menu is open */
@@ -330,10 +345,37 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .cv h1 { font-size: 28px; }
   .cv-dot { display: none; }                 /* email on its own line */
   .cv-sub a { display: table; margin-top: 2px; }
-  .cv-jump { gap: 6px 16px; margin-bottom: 32px; }
+  /* CV, phones: the index floats at the bottom as one slim "liquid glass" capsule with swipeable
+     names; it appears after scrolling past the title, and the current section sits in a brighter
+     inner pill (like iOS tab bars) */
+  .cv .foot-inner { padding-bottom: 76px; }  /* room so the capsule never covers the footer at the very end */
+  .cv-index {
+    position: fixed; z-index: 8;
+    top: auto; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom));
+    height: 40px; margin: 0; border-radius: 999px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.30));
+    -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.05);
+    backdrop-filter: blur(14px) saturate(1.8) brightness(1.05);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+  .cv-index.show { opacity: 1; transform: none; pointer-events: auto; }
+  body.mnav-open .cv-index { opacity: 0; pointer-events: none; }
+  .cv-index ul {
+    flex-wrap: nowrap; gap: 2px; height: 100%; align-items: center; padding: 0 4px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .cv-index ul::-webkit-scrollbar { display: none; }
+  .cv-index li { flex: none; }
+  .cv-index a { padding: 6px 12px; border-radius: 999px; font-size: 14px; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+  .cv-index a.active { background: rgba(255, 255, 255, 0.9); color: var(--text); font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
   .cv-sec { margin-bottom: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:has(body.cv) { scroll-behavior: auto; }
   .u-red, .panel, main, footer, .mnav, .row-btn .chev { transition: none !important; }
 }
