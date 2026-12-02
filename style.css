@@ -154,14 +154,9 @@ h1 {
 .topic-img.lift img { filter: brightness(1.11); }
 /* "Selected publications": bold and a little larger than body text, so the section stands out */
 .pubs { margin-top: clamp(40px, 7vh, 72px); }
-/* TRIAL (2026-12-01): "Selected publications" as a raised section in the SAME gray as the page;
-   only light and shadow make it pop up. One style per page for comparison:
-   A = soft elevation (HTI), C2 = neumorphism pressed in (Cognitive Enhancement), C1 = neumorphism raised (Metacognition); B = layered depth (kept, unused) */
-.pubs.raised { background: var(--band); border-radius: 22px; padding: clamp(22px, 3vw, 36px); margin-top: clamp(80px, 14vh, 144px);   /* double the original gap (7vh) */ margin-bottom: clamp(32px, 6vh, 56px); }
-.pubs.depth-a  { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07); }
-.pubs.depth-b  { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(0, 0, 0, 0.08); }
-.pubs.depth-c1 { box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.10), -8px -8px 20px rgba(255, 255, 255, 1); }
-.pubs.depth-c2 { box-shadow: inset 6px 6px 14px rgba(0, 0, 0, 0.08), inset -6px -6px 14px rgba(255, 255, 255, 1); }   /* pressed into the page */
+/* "Selected publications" as a raised block in the SAME gray as the page; only a soft shadow makes it
+   pop up (style A, chosen by Sandra 2026-12-02) */
+.pubs.raised { background: var(--band); border-radius: 22px; padding: clamp(22px, 3vw, 36px); margin-top: clamp(80px, 14vh, 144px); margin-bottom: clamp(32px, 6vh, 56px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07); }
 .pubs h2 {
   font-size: calc(var(--fs) * 1.35);
   font-weight: 700;
