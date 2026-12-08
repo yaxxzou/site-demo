@@ -40,7 +40,7 @@ document.addEventListener('click', e => {
   e.stopPropagation();
   setMenu(false);
 }, true);
-window.addEventListener('resize', () => { if (window.innerWidth > 980) setMenu(false); });
+window.addEventListener('resize', () => { if (window.innerWidth > 1080) setMenu(false); });
 // Choosing a page in the phone menu closes the menu
 document.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
@@ -178,3 +178,39 @@ document.querySelectorAll('.copy-email').forEach(btn => btn.addEventListener('cl
     setTimeout(() => { btn.classList.remove('done'); label.textContent = 'Copy address'; }, 1800);
   }).catch(() => {});
 }));
+
+// ---------- Teaching page: year filter ----------
+// Builds "All · 2026 · 2025 · …" chips from the term pills. Choosing a year fades the courses not taught that
+// year and outlines the matching terms in red. "Winter 2021/22" counts for both 2021 and 2022.
+const yearFilter = document.querySelector('.year-filter');
+if (yearFilter) {
+  const yearsOf = text => {
+    const m = text.match(/(\d{4})(?:\/(\d{2}))?/);
+    if (!m) return [];
+    return m[2] ? [m[1], m[1].slice(0, 2) + m[2]] : [m[1]];
+  };
+  const courses = [...document.querySelectorAll('.uni-card .cv-list > li')];
+  const all = new Set();
+  courses.forEach(li => li.querySelectorAll('.term').forEach(t => yearsOf(t.textContent).forEach(y => all.add(y))));
+  const years = ['All', ...[...all].sort((a, b) => b - a)];
+  yearFilter.innerHTML = years.map((y, i) =>
+    `<button class="year-chip" type="button" data-year="${y}" aria-pressed="${i === 0}">${y}</button>`).join('');
+
+  function show(year) {
+    yearFilter.querySelectorAll('.year-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === year)));
+    courses.forEach(li => {
+      let hit = false;
+      li.querySelectorAll('.term').forEach(t => {
+        const match = year !== 'All' && yearsOf(t.textContent).includes(year);
+        t.classList.toggle('hit', match);
+        if (match) hit = true;
+      });
+      li.classList.toggle('faded', year !== 'All' && !hit);
+    });
+    document.querySelectorAll('.uni-card').forEach(card => {
+      const anyHit = [...card.querySelectorAll('.cv-list > li')].some(li => !li.classList.contains('faded'));
+      card.classList.toggle('faded', !anyHit);
+    });
+  }
+  yearFilter.addEventListener('click', e => { const b = e.target.closest('.year-chip'); if (b) show(b.dataset.year); });
+}

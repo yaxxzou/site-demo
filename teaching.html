@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no"><!-- stop iPhone Safari turning dates like 09/2017-09/2020 into phone links -->
+<!-- Tab / bookmark / home-screen icon: her Home portrait, cropped square (loaded from her current WordPress site for the demo; copy into the repository for the final site) -->
+<link rel="icon" href="https://sandragrinschgl.wordpress.com/wp-content/uploads/2024/12/grinschgl_sandra_web-1.jpg?w=192&h=192&crop=1" sizes="192x192">
+<link rel="apple-touch-icon" href="https://sandragrinschgl.wordpress.com/wp-content/uploads/2024/12/grinschgl_sandra_web-1.jpg?w=180&h=180&crop=1">
+<title>Teaching — Sandra Grinschgl</title>
+<meta name="robots" content="noindex, nofollow"><!-- design demo: ask search engines not to list it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20261208p">
+</head>
+<body class="cv teachpage">
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="site-name" href="index.html">Sandra Grinschgl</a>
+    <nav aria-label="Main">
+      <ul class="menu">
+        <li><a class="u-red" href="index.html">Home</a></li>
+        <li class="has-sub">
+          <a class="u-red" href="#" data-parent>Research Areas</a>
+          <div class="panel">
+            <div class="wrap panel-inner">
+              <ul>
+                <li><a class="u-red" href="human-technology-interaction.html">Human-Technology Interaction</a></li>
+                <li><a class="u-red" href="cognitive-enhancement.html">Cognitive Enhancement</a></li>
+                <li><a class="u-red" href="metacognition.html">Metacognition</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a class="u-red current" href="teaching.html" aria-current="page">Teaching</a></li>
+        <li><a class="u-red" href="cv.html">Curriculum Vitae</a></li>
+        <li><a class="u-red" href="publications.html">Publications and Presentations</a></li>
+        <li><a class="u-red" href="contact.html">Contact Information</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+</header>
+
+<!-- Phone menu: panel opened by the menu icon -->
+<div class="mnav" id="mnav">
+  <nav aria-label="Main (phone)">
+    <ul>
+      <li><div class="row"><a class="u-red" href="index.html">Home</a></div></li>
+      <li>
+        <button class="row row-btn" type="button" aria-expanded="false" aria-controls="sub-research">
+          <span class="label u-red">Research Areas</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <ul class="sub" id="sub-research">
+          <li><a class="u-red" href="human-technology-interaction.html">Human-Technology Interaction</a></li>
+          <li><a class="u-red" href="cognitive-enhancement.html">Cognitive Enhancement</a></li>
+          <li><a class="u-red" href="metacognition.html">Metacognition</a></li>
+        </ul>
+      </li>
+      <li><div class="row"><a class="u-red current" href="teaching.html" aria-current="page">Teaching</a></div></li>
+      <li><div class="row"><a class="u-red" href="cv.html">Curriculum Vitae</a></div></li>
+      <li><div class="row"><a class="u-red" href="publications.html">Publications and Presentations</a></div></li>
+      <li><div class="row"><a class="u-red" href="contact.html">Contact Information</a></div></li>
+    </ul>
+  </nav>
+</div>
+
+<main class="wrap">
+  <h1>Teaching</h1>
+
+  <!-- Moved from the CV page (Sandra, 2026-12-08). Courses grouped by university, one card each (option A);
+       initials badges instead of official logos (logos only with Sandra's OK). Meta lines are derived from the terms. Terms shown as pills ("Winter 2024"), university name removed from each course (2026-12-08). -->
+  <!-- Year filter (option A, 2026-12-08): the chips are built by site.js from the term pills, so new courses need no extra work -->
+  <div class="year-filter" role="group" aria-label="Show courses by year"></div>
+
+  <div class="uni-grid">
+    <section class="cv-sec raised uni-card" aria-labelledby="h-bern">
+      <div class="uni-head">
+        <span class="uni-badge b-bern" aria-hidden="true">UB</span>
+        <div><h2 id="h-bern">University of Bern</h2><p class="uni-meta">since 2024 &middot; 3 courses</p></div>
+      </div>
+      <ul class="cv-link cv-list">
+        <li data-terms="w2024 s2025 w2025 s2026"><span class="cv-title">Methods seminar “R u Ready: R you Ready? Reproducible data preparation and analyses in R”</span><span class="terms"><span class="term">Winter 2024</span><span class="term">Summer 2025</span><span class="term">Winter 2025</span><span class="term">Summer 2026</span></span></li>
+        <li data-terms="s2025 w2025 s2026"><span class="cv-title">Lectures “Psychology of Digitalization” &amp; “Digitalization of Psychology”</span><span class="terms"><span class="term">Summer 2025</span><span class="term">Winter 2025</span><span class="term">Summer 2026</span></span><span class="cv-more">Co-taught by Malte Elson and Ian Hussey</span></li>
+        <li data-terms="w2024 w2025"><span class="cv-title">Tutorium “Introduction to Psychology”</span><span class="terms"><span class="term">Winter 2024</span><span class="term">Winter 2025</span></span></li>
+      </ul>
+    </section>
+    <section class="cv-sec raised uni-card" aria-labelledby="h-graz">
+      <div class="uni-head">
+        <span class="uni-badge b-graz" aria-hidden="true">UG</span>
+        <div><h2 id="h-graz">University of Graz</h2><p class="uni-meta">2021&ndash;2024 &middot; 3 courses</p></div>
+      </div>
+      <ul class="cv-link cv-list">
+        <li data-terms="s2022 s2023 s2024"><span class="cv-title">Lecture with exercise „Advanced Course in Differential Psychology – Individual differences in a technology-enabled world“</span><span class="terms"><span class="term">Summer 2022</span><span class="term">Summer 2023</span><span class="term">Summer 2024</span></span><span class="cv-more">For a description see here: <a href="https://gutelehre.at/projekt/vorlesungsuebung-individuelle-unterschiede-in-einer-technologie-gestuetzten-welt">https://gutelehre.at/projekt/vorlesungsuebung-individuelle-unterschiede-in-einer-technologie-gestuetzten-welt</a></span></li>
+        <li data-terms="s2021 w2021 s2022 s2023"><span class="cv-title">Course „Empirical Studies in Differential Psychology“</span><span class="terms"><span class="term">Summer 2021</span><span class="term">Winter 2021/22</span><span class="term">Summer 2022</span><span class="term">Summer 2023</span></span></li>
+        <li data-terms="w2021 w2022"><span class="cv-title">Practical seminar „Psychological Tests“</span><span class="terms"><span class="term">Winter 2021/22</span><span class="term">Winter 2022/23</span></span></li>
+      </ul>
+    </section>
+    <section class="cv-sec raised uni-card" aria-labelledby="h-tuebingen">
+      <div class="uni-head">
+        <span class="uni-badge b-tue" aria-hidden="true">UT</span>
+        <div><h2 id="h-tuebingen">University of T&uuml;bingen</h2><p class="uni-meta">2019 &middot; 1 course</p></div>
+      </div>
+      <ul class="cv-link cv-list">
+        <li data-terms="s2019"><span class="cv-title">Seminar „Empirical Training 1“</span><span class="terms"><span class="term">Summer 2019</span></span></li>
+      </ul>
+    </section>
+  </div>
+  <p class="teach-note">(Co-)supervision of bachelor and master theses as well as research interns</p>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <a class="u-red" href="https://www.dig.psy.unibe.ch/index_eng.html">Psychology of Digitalisation lab, University of Bern</a>
+  </div>
+</footer>
+
+<script src="site.js?v=20261208p"></script>
+</body>
+</html>

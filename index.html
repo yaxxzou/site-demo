@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261202x">
+<link rel="stylesheet" href="style.css?v=20261208p">
 </head>
 <body class="home">
 
@@ -34,6 +34,7 @@
             </div>
           </div>
         </li>
+        <li><a class="u-red" href="teaching.html">Teaching</a></li>
         <li><a class="u-red" href="cv.html">Curriculum Vitae</a></li>
         <li><a class="u-red" href="publications.html">Publications and Presentations</a></li>
         <li><a class="u-red" href="contact.html">Contact Information</a></li>
@@ -59,6 +60,7 @@
           <li><a class="u-red" href="metacognition.html">Metacognition</a></li>
         </ul>
       </li>
+      <li><div class="row"><a class="u-red" href="teaching.html">Teaching</a></div></li>
       <li><div class="row"><a class="u-red" href="cv.html">Curriculum Vitae</a></div></li>
       <li><div class="row"><a class="u-red" href="publications.html">Publications and Presentations</a></div></li>
       <li><div class="row"><a class="u-red" href="contact.html">Contact Information</a></div></li>
@@ -72,20 +74,25 @@
     <div class="prose">
       <p>My Name is Sandra Grinschgl (she/her) and I’m a researcher and lecturer at the University of Bern, Switzerland.</p>
       <p>My main research areas are:</p>
-      <ul>
-        <li>human-technology interaction (esp. cognitive offloading and interaction with artificial intelligence),</li>
-        <li>cognitive enhancement,</li>
-        <li>self-estimation of cognitive abilities/metacognition.</li>
-      </ul>
+      <!-- Research areas as three tiles linking to their pages (option C, 2026-12-08; replaces the list) -->
+      <div class="area-tiles">
+        <a class="area-tile" href="human-technology-interaction.html">Human-Technology Interaction</a>
+        <a class="area-tile" href="cognitive-enhancement.html">Cognitive Enhancement</a>
+        <a class="area-tile" href="metacognition.html">Metacognition</a>
+      </div>
       <p>Within my research as well as teaching, I follow Open Science principles such as sharing materials, data, codes, and analyses scripts, preregistering studies, and providing preprints. As a former member of the Graz Open Science Initiative (GOSI) and the Arqus Open Science Ambassadorship Network, I am also experienced in supporting research institutions and individual researchers in the application of Open Science practices. Reladetly, I’m interest in metascientific questions and have collaborated on Big Team Science projects.</p>
       <p>Currently, I’m teaching the class “R u Ready: Reproducible Data Preparation and Analyses in R” accompanied by an Ebook: <a href="https://r-you-ready.github.io/HS2025/">https://r-you-ready.github.io/HS2025/</a></p>
       <p>I’m happy to visit school classes to talk about (my) research. See here for more information: <a href="https://youngscience.at/de/trust-in-science/wissenschaftsbotschafter/innen/botschafter-profile?tx_contact_contacts%5Baction%5D=show&amp;tx_contact_contacts%5Bcontact%5D=522&amp;tx_contact_contacts%5Bcontroller%5D=Contact&amp;cHash=6b6b7d9e551d029d38df3efd7b72cb7c">Botschafter/innen-Profile | Young Science</a></p>
       <p>Furthermore, I regularily give workshops on how to use Large Language Models and Artifical Intelligence more broadly for scientific and administrative purposes.</p>
     </div>
   </div>
-  <figure class="portrait">
-    <img src="https://sandragrinschgl.wordpress.com/wp-content/uploads/2024/12/grinschgl_sandra_web-1.jpg?w=700" alt="Portrait of Sandra Grinschgl">
-  </figure>
+  <!-- Portrait + a "Contact me" button that leads to the Contact page (2026-12-08) -->
+  <div class="portrait-col">
+    <figure class="portrait">
+      <img src="https://sandragrinschgl.wordpress.com/wp-content/uploads/2024/12/grinschgl_sandra_web-1.jpg?w=700" alt="Portrait of Sandra Grinschgl">
+    </figure>
+    <a class="home-contact" href="contact.html"><span class="ico" style="--icon: url('https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/mail.svg')"></span>Contact me</a>
+  </div>
 </main>
 
 <footer>
@@ -95,6 +102,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261202x"></script>
+<script src="site.js?v=20261208p"></script>
 </body>
 </html>

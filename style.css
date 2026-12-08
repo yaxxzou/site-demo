@@ -48,7 +48,7 @@ a { color: inherit; text-decoration: none; }
 .bar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .site-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 nav { height: 100%; }
-.menu { display: flex; gap: 44px; list-style: none; margin: 0; padding: 0; height: 100%; }
+.menu { display: flex; gap: clamp(24px, 3vw, 44px);   /* 44px on wide screens, tighter on small laptops (6 items since Teaching) */ list-style: none; margin: 0; padding: 0; height: 100%; }
 .menu > li { display: flex; align-items: center; height: 100%; }
 .menu > li > a { font-size: 14px; }
 .menu > li > a:hover,
@@ -156,6 +156,28 @@ h1 {
 /* iOS-like portrait: rounded rectangle, top edge level with the name */
 .portrait { margin: 0; flex: none; align-self: flex-start; width: clamp(180px, 17vw, 260px); aspect-ratio: 4 / 5; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; background: var(--line); }
+/* Home: portrait with a red "Contact me" button underneath, centred (2026-12-08) */
+.portrait-col { flex: none; align-self: flex-start; width: clamp(180px, 17vw, 260px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.portrait-col .portrait { width: 100%; align-self: stretch; }
+/* White pill with a red mail icon (option C, 2026-12-08): calm like the profile tiles, lifts a little on hover */
+.home-contact { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: #fff; color: var(--text); font-size: 15px; font-weight: 500; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: transform 200ms ease, box-shadow 200ms ease; }
+.home-contact .ico { color: var(--red); }
+.home-contact:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+.home-contact:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* HOME: research areas as three tiles linking to their pages (option C, 2026-12-08): white, a straight Bern-red
+   band along the top edge (clipped by the rounded corners), lift a little on hover; the whole tile is the link */
+.area-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: -0.2em 0 1.1em; }
+.prose a.area-tile {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; min-height: 3.2em; padding: 0.7em 0.9em; border-radius: 12px;
+  background: #fff; color: var(--text); font-weight: 500; font-size: 0.92em; line-height: 1.3; text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.prose a.area-tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--red); }
+.prose a.area-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+.prose a.area-tile:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 /* ---------- TOPIC PAGES (one page per research area) ---------- */
 .topic main { padding-top: clamp(24px, 6vh, 72px); padding-bottom: 72px; }
@@ -202,10 +224,7 @@ h1 {
 /* ---------- CV PAGE ---------- */
 html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their section */
 .cv main { padding-top: clamp(24px, 6vh, 72px); padding-bottom: 72px; }
-.cv h1 { margin-bottom: calc(var(--fs) * 0.6); }
-.cv-sub { font-size: var(--fs); color: var(--text-2); margin: 0 0 clamp(32px, 6vh, 56px); }
-.cv-sub a { color: var(--text); }
-.cv-dot { margin: 0 0.4em; }
+.cv h1 { margin-bottom: clamp(32px, 6vh, 56px); }   /* CV and Publications: title, then the cards (name + email line removed 2026-12-08) */
 /* "Jump to" row: section names under the title, red underline on hover like the menu */
 /* Section index. LAPTOP: a sticky list on the left, next to the cards; the section being read
    gets a red marker on the line (like the menu's red underline, but vertical) */
@@ -252,7 +271,6 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 .cv-timeline .cv-date { display: block; font-size: 0.88em; margin-bottom: 0.15em; }
 
 /* ---------- PUBLICATIONS PAGE (same layout as the CV: cards, side index / glass capsule) ---------- */
-.pubpage h1 { margin-bottom: clamp(32px, 6vh, 56px); }
 .sec-note { font-size: 15px; color: var(--text-2); margin: calc(var(--fs) * -0.4) 0 calc(var(--fs) * 1.1); }
 /* Small year headings inside the two long cards */
 .ref-year { font-size: 14px; font-weight: 600; color: var(--text-2); letter-spacing: 0.02em; margin: 1.8em 0 0.8em; padding-bottom: 0.45em; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
@@ -323,9 +341,48 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 
 /* A short Bern-red bar above the title of every raised card (CV, Publications, Contact, and "Selected
    publications" on the Research Areas pages), so the start of each section catches the eye (chosen 2026-12-02). */
-.raised > h2::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--red); margin-bottom: 10px; }
+.raised > h2::before,
+/* (Teaching: the bar sits on the card itself, above the badge + name row) */
+.uni-card::before { content: ""; display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--red); margin-bottom: 10px; }
 /* the bar takes the place of some top padding, so the title stays about where it was without the bar */
 .raised { padding-top: clamp(14px, 2vw, 24px); }
+
+/* ---------- TEACHING PAGE: one card per university (option A, 2026-12-08) ---------- */
+.uni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(20px, 3vw, 32px); align-items: start; }
+.uni-card { margin-bottom: 0; }
+/* More air between courses (2026-12-08): bigger gap between entries, small gap between a course and its terms */
+.uni-card .cv-list > li { padding: 1.1em 0; }
+.uni-card .cv-list > li:first-child { padding-top: 0; }
+.uni-card .cv-list > li:last-child { padding-bottom: 0; }
+.uni-card .cv-more { margin-top: 0.45em; font-size: 0.92em; }   /* extra detail (co-taught by …, description link) under the pills */
+/* Terms as small outlined pills (option A, 2026-12-08), same style as the talk labels on the Publications page */
+.terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.55em; }
+.term { display: inline-block; font-size: 0.78em; line-height: 1.25; padding: 0.2em 0.7em; border-radius: 1em; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); white-space: nowrap; }
+.uni-head { display: flex; align-items: center; gap: 14px; margin-bottom: calc(var(--fs) * 1.5); }
+.uni-head h2 { margin: 0; }
+.uni-meta { margin: 2px 0 0; font-size: 14px; color: var(--text-2); }
+/* Initials badge in place of a logo: Bern in Bern red, Graz dark, Tübingen outlined */
+.uni-badge { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+.b-red { background: var(--red); color: #fff; }
+.b-dark { background: var(--text); color: #fff; }
+.b-light { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+/* University colours, taken from their logos (2026-12-08): Bern black, Graz yellow, Tübingen dark red */
+.b-bern { background: #111111; color: #fff; }
+.b-graz { background: #FFD500; color: #111111; }
+.b-tue  { background: #A51E37; color: #fff; }
+.teach-note { margin: clamp(28px, 4vh, 40px) 0 0; font-size: var(--fs); color: var(--text-2); }
+
+/* Year filter on the Teaching page: a row of chips; non-matching courses fade, matching terms get a red outline */
+.year-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: calc(var(--fs) * -0.6) 0 clamp(28px, 5vh, 44px); }
+.year-filter:empty { display: none; }
+.year-chip { font: inherit; font-size: 14px; font-weight: 500; border: 0; border-radius: 999px; padding: 6px 14px; background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+.year-chip:hover { box-shadow: inset 0 0 0 1px var(--text-2); }
+.year-chip[aria-pressed="true"] { background: var(--text); color: #fff; box-shadow: none; }
+.year-chip:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.uni-card .cv-list > li, .uni-head { transition: opacity 200ms ease; }
+.uni-card .cv-list > li.faded { opacity: 0.25; }
+.uni-card.faded .uni-head { opacity: 0.4; }
+.term.hit { box-shadow: inset 0 0 0 1px var(--red); color: #A00020; }
 
 /* ---------- Footer ---------- */
 footer { flex: none; border-top: 1px solid var(--line); }
@@ -336,8 +393,8 @@ footer { flex: none; border-top: 1px solid var(--line); }
 .menu-btn { display: none; }
 .mnav { display: none; }
 
-/* Below ~980px the five menu items no longer fit in one row: switch to the menu icon */
-@media (max-width: 980px) {
+/* Below ~1080px the six menu items no longer fit in one row: switch to the menu icon (was 980px with five items) */
+@media (max-width: 1080px) {
   /* CONTACT, tablets and phones: the two cards stack */
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 
@@ -437,7 +494,8 @@ footer { flex: none; border-top: 1px solid var(--line); }
   .home h1 { order: 1; font-size: var(--name-fs, 26px); margin-bottom: 20px; }
   .home h1 .name { white-space: nowrap; }
   .home h1 .pron { display: block; margin: 6px 0 0; font-size: 15px; }
-  .portrait { order: 2; width: 60%; max-width: 280px; margin: 0 0 24px; align-self: center; }
+  .portrait-col { order: 2; width: 60%; max-width: 280px; margin: 0 0 28px; align-self: center; }
+  .portrait-col .portrait { margin: 0; }
   .home .prose { order: 3; }
 
   /* TOPIC PAGES: title → image (centred) → description → publications */
@@ -451,6 +509,13 @@ footer { flex: none; border-top: 1px solid var(--line); }
 
   .raised { padding-top: 16px; }   /* phone: 16px above the red bar (decided 2026-12-02) */
 
+  .uni-grid { gap: 40px; }                    /* Teaching: university cards stacked, same gap as Contact */
+  .uni-card.faded { order: 1; }               /* phones: universities with a match for the chosen year move to the top (2026-12-08) */
+
+  /* HOME: research-area tiles stack as full-width rows on phones */
+  .area-tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .prose a.area-tile { min-height: 0; padding: 0.75em 1em; }
+
   /* CONTACT: cards stacked, two tiles per row */
   .contact-grid { gap: 40px; }                 /* doubled on phones (2026-12-02) */
   .contact main { padding-top: 28px; padding-bottom: 40px; }
@@ -463,8 +528,6 @@ footer { flex: none; border-top: 1px solid var(--line); }
   /* CV */
   .cv main { padding-top: 28px; padding-bottom: 40px; }
   .cv h1 { font-size: 28px; }
-  .cv-dot { display: none; }                 /* email on its own line */
-  .cv-sub a { display: table; margin-top: 2px; }
   /* CV, phones: the index floats at the bottom as one slim "liquid glass" capsule with swipeable
      names; it appears after scrolling past the title, and the current section sits in a brighter
      inner pill (like iOS tab bars) */
