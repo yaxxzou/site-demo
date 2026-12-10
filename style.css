@@ -347,6 +347,13 @@ html:has(body.cv) { scroll-behavior: smooth; }   /* index links glide to their s
 /* the bar takes the place of some top padding, so the title stays about where it was without the bar */
 .raised { padding-top: clamp(14px, 2vw, 24px); }
 
+/* CONTACT: "Join my team" card under the two cards, full width (2026-12-10). When the PDF button is shown
+   (its "hidden" removed), the "no open positions" sentence hides itself. */
+.job-card { grid-column: 1 / -1; }
+.job-none { margin: 0; font-size: var(--fs); color: var(--text-2); }
+.job-pdf[hidden] { display: none; }
+.job-card:has(.job-pdf:not([hidden])) .job-none { display: none; }
+
 /* ---------- TEACHING PAGE: one card per university (option A, 2026-12-08) ---------- */
 .uni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(20px, 3vw, 32px); align-items: start; }
 .uni-card { margin-bottom: 0; }

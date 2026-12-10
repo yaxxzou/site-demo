@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261208p">
+<link rel="stylesheet" href="style.css?v=20261210b">
 </head>
 <body class="contact">
 
@@ -110,6 +110,18 @@
         <li><a class="tile" href="https://bsky.app/profile/grinschglsandra.bsky.social"><span class="c-ic"><span class="ico" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/bluesky.svg')"></span></span>Bluesky</a></li>
       </ul>
     </section>
+
+    <!-- Card 3: "Join my team" (Sandra, 2026-12-10).
+         TO ANNOUNCE AN OPEN POSITION: 1) upload the PDF to the same folder as this page and name it "job-posting.pdf",
+         2) in the line with class="btn-red job-pdf" below, delete the word  hidden . That's all: the button then appears
+         and the "no open positions" sentence hides itself. To take the posting down again, add  hidden  back. -->
+    <section class="cv-sec raised job-card" id="join" aria-labelledby="h-join">
+      <h2 id="h-join">Join my team</h2>
+      <p class="job-none">At the moment, I don't have open positions available.</p>
+      <a class="btn-red job-pdf" href="job-posting.pdf" download hidden>
+        <span class="ico" style="--icon: url('https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/file-download.svg')"></span>Download job posting (PDF)
+      </a>
+    </section>
   </div>
 </main>
 
@@ -119,6 +131,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261208p"></script>
+<script src="site.js?v=20261210b"></script>
 </body>
 </html>
